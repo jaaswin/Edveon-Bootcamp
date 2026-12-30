@@ -1,0 +1,545 @@
+# Session 03 – Introduction to Verilog
+
+## Overview
+
+Today's Verilog session introduced me to the fundamentals of hardware description and how digital circuits can be represented using code.
+
+We learnt the basic syntax of Verilog, modules, data types, module instantiation and testbenches.
+
+We also had hands-on practice writing Verilog code for an AND gate and a 2:1 multiplexer.
+
+This session helped me connect the digital electronics concepts I had previously studied with their hardware description.
+
+## Topics Covered
+
+- Introduction to Verilog HDL
+- Hardware Description Language
+- Register Transfer Level (RTL)
+- Basic Verilog syntax
+- Modules and ports
+- Data types
+- Continuous assignment
+- Always block
+- Module instantiation
+- Introduction to testbenches
+- AND gate implementation
+- Multiplexer implementation
+
+## What Is Verilog?
+
+Verilog is a Hardware Description Language (HDL) used to describe, model and simulate digital electronic circuits.
+
+It allows engineers to describe the structure and behaviour of digital hardware using code.
+
+Verilog can be used to design:
+
+- Logic gates
+- Multiplexers
+- Adders
+- Counters
+- Registers
+- Arithmetic Logic Units
+- Processors
+- Complex digital systems
+
+Synthesizable Verilog code can be converted into a hardware implementation through synthesis tools.
+
+## Software Programming vs Hardware Description
+
+One of the most interesting things I understood was the difference between writing a software program and describing hardware.
+
+| Software Programming | Hardware Description |
+|----------------------|----------------------|
+| Describes instructions for a processor | Describes hardware behaviour and structure |
+| Commonly uses C or Python | Commonly uses Verilog or VHDL |
+| Usually follows an instruction sequence | Supports concurrent hardware operation |
+| Executed by computing hardware | Synthesizable descriptions can become circuits |
+| Focuses on algorithms and data | Focuses on logic, signals and timing |
+
+In Verilog, multiple hardware blocks can operate simultaneously because they represent physical circuits.
+
+## Register Transfer Level (RTL)
+
+RTL stands for Register Transfer Level.
+
+It is a design abstraction used to describe how data is transferred between registers and what logical or arithmetic operations are performed on that data.
+
+An RTL design generally describes:
+
+- Storage elements
+- Combinational logic
+- Data movement
+- Control signals
+- Clock and reset behaviour where required
+
+For example, consider the following operation:
+
+C = A + B
+
+A hardware implementation may contain:
+
+- A register to hold A
+- A register to hold B
+- A combinational adder
+- A register to store C
+
+RTL helps describe this functionality without manually designing every individual transistor.
+
+## Understanding a Module
+
+A module is a fundamental building block in Verilog.
+
+It represents a hardware component with a defined set of inputs, outputs and internal functionality.
+
+A module can represent a simple logic gate or an entire processor.
+
+### Basic Module Structure
+
+```verilog
+module module_name (
+    input wire a,
+    input wire b,
+    output wire y
+);
+
+    // Internal logic
+
+endmodule
+```
+
+### Important Keywords
+
+| Keyword | Purpose |
+|---------|---------|
+| module | Begins a module definition |
+| endmodule | Ends a module definition |
+| input | Declares an input port |
+| output | Declares an output port |
+| inout | Declares a bidirectional port |
+| wire | Represents a net connection |
+| reg | Declares a procedural variable |
+| assign | Creates a continuous assignment |
+| always | Defines a procedural block |
+| initial | Defines a block that starts once at simulation time zero |
+| begin | Starts a group of statements |
+| end | Ends a group of statements |
+
+## Data Types in Verilog
+
+### Wire
+
+A wire represents a connection between hardware components.
+
+It is commonly driven by continuous assignments or module outputs.
+
+```verilog
+wire a;
+wire b;
+wire y;
+
+assign y = a & b;
+```
+
+### Reg
+
+A reg is a Verilog variable that can be assigned a value inside a procedural block such as always or initial.
+
+```verilog
+reg y;
+
+always @(*) begin
+    y = a & b;
+end
+```
+
+An important concept I learnt is that declaring a signal as reg does not automatically mean that a physical register will be created.
+
+The hardware inferred during synthesis depends on how the variable is assigned.
+
+### Integer
+
+The integer data type is commonly used for loop counters and simulation-related calculations.
+
+```verilog
+integer i;
+```
+
+### Vector
+
+A vector represents multiple bits using a single identifier.
+
+```verilog
+wire [3:0] a;
+reg  [7:0] data;
+```
+
+Here:
+
+- a is a 4-bit signal.
+- data is an 8-bit variable.
+
+## Logic Values in Verilog
+
+Verilog supports four basic logic values.
+
+| Value | Meaning |
+|-------|---------|
+| 0 | Logic LOW |
+| 1 | Logic HIGH |
+| x | Unknown value |
+| z | High-impedance state |
+
+These values are useful during simulation and verification to identify uninitialised signals, conflicting drivers and undriven connections.
+
+## Verilog Operators
+
+| Operator | Function |
+|----------|----------|
+| & | Bitwise AND |
+| \| | Bitwise OR |
+| ~ | Bitwise NOT |
+| ^ | Bitwise XOR |
+| && | Logical AND |
+| \|\| | Logical OR |
+| ! | Logical NOT |
+| == | Equality comparison |
+| != | Inequality comparison |
+| + | Addition |
+| - | Subtraction |
+| * | Multiplication |
+| ?: | Conditional operator |
+
+## Hands-On Practice 1 – AND Gate
+
+### Objective
+
+To implement a two-input AND gate using Verilog.
+
+An AND gate produces a HIGH output only when both its inputs are HIGH.
+
+### Truth Table
+
+| A | B | Y |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 1 |
+
+### Boolean Expression
+
+Y = A & B
+
+### Verilog Code
+
+```verilog
+module and_gate (
+    input wire a,
+    input wire b,
+    output wire y
+);
+
+    assign y = a & b;
+
+endmodule
+```
+
+### Code Explanation
+
+- and_gate is the module name.
+- a and b are the input ports.
+- y is the output port.
+- The & operator performs the AND operation.
+- The assign statement continuously drives the output.
+- endmodule indicates the end of the module.
+
+Whenever the input changes, the output is updated according to the AND operation.
+
+## Hands-On Practice 2 – 2:1 Multiplexer
+
+### Objective
+
+To implement a 2:1 multiplexer using Verilog.
+
+A multiplexer is a combinational circuit that selects one of multiple inputs and forwards it to the output based on a selection signal.
+
+A 2:1 multiplexer contains:
+
+- Two data inputs
+- One selection input
+- One output
+
+### Selection Table
+
+| Select | Output |
+|--------|--------|
+| 0 | i0 |
+| 1 | i1 |
+
+### Boolean Expression
+
+Y = (~sel & i0) | (sel & i1)
+
+### Method 1 – Continuous Assignment
+
+```verilog
+module mux_2x1 (
+    input wire i0,
+    input wire i1,
+    input wire sel,
+    output wire y
+);
+
+    assign y = sel ? i1 : i0;
+
+endmodule
+```
+
+### Method 2 – Using Always Block
+
+```verilog
+module mux_2x1_always (
+    input wire i0,
+    input wire i1,
+    input wire sel,
+    output reg y
+);
+
+    always @(*) begin
+        if (sel == 1'b0)
+            y = i0;
+        else
+            y = i1;
+    end
+
+endmodule
+```
+
+### My Understanding
+
+When the selection input is 0, the first input is transferred to the output.
+
+When the selection input is 1, the second input is transferred to the output.
+
+Both implementations describe the intended 2:1 multiplexer functionality for binary input values.
+
+## Understanding the Always Block
+
+An always block describes procedural behaviour that is repeatedly executed in response to specified events.
+
+### Combinational Always Block
+
+```verilog
+always @(*) begin
+    y = a & b;
+end
+```
+
+The `@(*)` automatically includes the relevant signals read by the block in its sensitivity list.
+
+Whenever one of these signals changes, the block is evaluated.
+
+### Sequential Always Block
+
+```verilog
+always @(posedge clk) begin
+    q <= d;
+end
+```
+
+This block is evaluated at the rising edge of the clock and describes the behaviour of a D flip-flop.
+
+## Blocking and Non-Blocking Assignments
+
+| Blocking Assignment | Non-Blocking Assignment |
+|---------------------|-------------------------|
+| Uses = | Uses <= |
+| Updates immediately within procedural execution | Schedules an update for later in the simulation time step |
+| Commonly used for combinational logic | Commonly used for clocked sequential logic |
+
+These assignment types are important for modelling the intended hardware behaviour correctly.
+
+## Module Instantiation
+
+Module instantiation is the process of creating an instance of an existing module inside another module.
+
+It allows us to reuse previously designed hardware components and build larger circuits.
+
+### Example – AND Gate Instantiation
+
+```verilog
+module top_module (
+    input wire a,
+    input wire b,
+    output wire y
+);
+
+    and_gate G1 (
+        .a(a),
+        .b(b),
+        .y(y)
+    );
+
+endmodule
+```
+
+### Explanation
+
+- and_gate is the existing module name.
+- G1 is the instance name.
+- The named port connections connect the internal module to the top-level signals.
+
+One module definition can be instantiated multiple times to create multiple hardware instances.
+
+## Additional Practice – Full Adder Using Half Adders
+
+To understand module instantiation more clearly, a full adder can be constructed using two half adders and an OR gate.
+
+### Half Adder
+
+```verilog
+module half_adder (
+    input wire a,
+    input wire b,
+    output wire sum,
+    output wire carry
+);
+
+    assign sum = a ^ b;
+    assign carry = a & b;
+
+endmodule
+```
+
+### Full Adder
+
+```verilog
+module full_adder (
+    input wire a,
+    input wire b,
+    input wire cin,
+    output wire sum,
+    output wire cout
+);
+
+    wire s1;
+    wire c1;
+    wire c2;
+
+    half_adder HA1 (
+        .a(a),
+        .b(b),
+        .sum(s1),
+        .carry(c1)
+    );
+
+    half_adder HA2 (
+        .a(s1),
+        .b(cin),
+        .sum(sum),
+        .carry(c2)
+    );
+
+    assign cout = c1 | c2;
+
+endmodule
+```
+
+This example helped me understand how smaller hardware modules can be reused to construct a larger digital circuit.
+
+## Introduction to Testbench
+
+A testbench is a simulation environment used to verify the functionality of a design.
+
+The module being tested is commonly referred to as the Design Under Test (DUT).
+
+A basic testbench is responsible for:
+
+- Generating input combinations
+- Connecting signals to the DUT
+- Observing output behaviour
+- Comparing actual outputs with expected outputs
+- Identifying functional errors
+
+## AND Gate Testbench Example
+
+```verilog
+`timescale 1ns/1ps
+
+module and_gate_tb;
+
+    reg a;
+    reg b;
+    wire y;
+
+    and_gate DUT (
+        .a(a),
+        .b(b),
+        .y(y)
+    );
+
+    initial begin
+
+        $monitor("Time=%0t a=%b b=%b y=%b",
+                 $time, a, b, y);
+
+        a = 0; b = 0; #10;
+        a = 0; b = 1; #10;
+        a = 1; b = 0; #10;
+        a = 1; b = 1; #10;
+
+        $finish;
+
+    end
+
+endmodule
+```
+
+### Testbench Explanation
+
+- reg is used to generate input stimulus.
+- wire is used to observe the DUT output.
+- DUT represents the AND gate instance.
+- initial starts the stimulus generation.
+- #10 introduces a simulation delay of 10 ns.
+- $monitor displays signal value changes.
+- $finish terminates the simulation.
+
+### Expected Simulation Results
+
+| Time (ns) | A | B | Y |
+|-----------|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 10 | 0 | 1 | 0 |
+| 20 | 1 | 0 | 0 |
+| 30 | 1 | 1 | 1 |
+
+## Questions I Want to Explore Further
+
+- How does Verilog code become physical hardware?
+- Why does reg not always represent a physical register?
+- What happens if an else condition is missing?
+- How does a synthesis tool identify combinational and sequential circuits?
+- How can a testbench automatically detect incorrect outputs?
+- How are multiple modules executed concurrently?
+- What is the difference between simulation and synthesis?
+
+## My Learning Experience
+
+This was one of the most interesting sessions for me because I was able to move from understanding digital circuit diagrams to describing their functionality using Verilog.
+
+Writing the AND gate and multiplexer code helped me understand how inputs, outputs and internal logic are represented in a hardware description language.
+
+The concept of testbenches was particularly interesting because it introduced me to the verification side of digital design.
+
+As I am interested in Design Verification, I would like to explore how different input scenarios are generated and how the correctness of a design is verified.
+
+## Key Takeaways
+
+- Verilog is used to describe digital hardware.
+- Modules are fundamental building blocks of Verilog designs.
+- Ports enable communication between modules.
+- Module instantiation supports hierarchical design and reuse.
+- Continuous assignments describe continuously driven logic.
+- Always blocks can describe combinational and sequential behaviour.
+- Testbenches help verify design functionality through simulation.

@@ -1,0 +1,230 @@
+# Session 02 – TEST Review and Individual Feedback
+
+## Overview
+
+In this session, the CEO reviewed the answers from yesterday's assessment and provided individual feedback.
+
+The session helped me understand how a technical question should be approached, how to identify what the question is asking and how to express my understanding using appropriate technical terminology.
+
+I found this session particularly valuable because I was able to identify the difference between understanding a concept and communicating that understanding effectively.
+
+## Topics Covered
+
+- Review of previous assessment answers
+- Individual performance feedback
+- Importance of technical terminology
+- Understanding the intention behind a question
+- Structuring technical answers
+- Identifying gaps in understanding
+- Personal and professional improvement
+
+## Understanding the Purpose of an Assessment
+
+An assessment helps us evaluate how well we have understood a particular topic.
+
+While preparing for an assessment, we may become familiar with definitions and explanations. However, answering a question independently requires us to recall the concept, understand the question and communicate the relevant information.
+
+Through this session, I understood that an assessment can help identify:
+
+- Gaps in conceptual understanding
+- Incorrect assumptions
+- Improper usage of technical terminology
+- Difficulty in expressing ideas
+- Areas that require further exploration
+- Mistakes in interpreting questions
+
+## Understanding the Question
+
+One of the important things I learnt was the need to understand exactly what a question is asking before attempting to answer it.
+
+Different questions about the same topic may require completely different explanations.
+
+For example:
+
+| Question | Expected Approach |
+|----------|-------------------|
+| What is a chip? | Explain its definition and characteristics |
+| Why is a chip required? | Explain its purpose and applications |
+| How does a chip work? | Explain its working principle |
+| How does a chip achieve its functionality? | Explain the internal mechanisms |
+| What is the digital part of a chip? | Explain its role and components |
+
+Even though all these questions are related to a chip, the expected answers are different.
+
+I realised that writing everything I know about a topic may still leave the actual question unanswered.
+
+## Importance of Technical Terminology
+
+Technical terminology helps engineers communicate ideas accurately and consistently.
+
+Using general words may sometimes create confusion because they can have multiple meanings.
+
+For example, when explaining the functionality of a digital circuit, using appropriate terms such as logic gates, combinational circuits, registers, flip-flops and memory makes the explanation more precise.
+
+### Example 1 – Digital Functionality
+
+**Question**
+
+How does the digital part of a chip achieve its functionality?
+
+**General Answer**
+
+The digital part receives input, performs some operations and gives an output.
+
+**More Precise Technical Answer**
+
+The digital part of a chip achieves its functionality through combinational logic for processing data and storage elements for retaining information and maintaining state when required.
+
+These components are interconnected to implement the intended functionality of the digital system.
+
+### Example 2 – Processing and Storage
+
+**Question**
+
+How do processing and storage take place within a digital system?
+
+**Technical Answer**
+
+Processing takes place through combinational circuits constructed using logic gates, while storage takes place through memory elements such as latches, flip-flops, registers and memory arrays.
+
+The transfer of data between these components is coordinated by control logic and, in synchronous systems, clock signals.
+
+### Example 3 – Amplitude
+
+**Question**
+
+What is the amplitude of a signal?
+
+**Technical Answer**
+
+Amplitude describes the magnitude of a signal relative to a reference level. For a sinusoidal signal, its amplitude is the maximum displacement from its mean value.
+
+These examples helped me understand how technical terminology improves the accuracy of an answer.
+
+## Difference Between Knowing and Explaining
+
+One of my personal observations during this session was that I may understand a concept mentally but still struggle to explain it in a structured manner.
+
+For example, I may understand that a flip-flop stores data. However, if someone asks why a flip-flop is required in a particular circuit, I should be able to explain its purpose in that specific situation.
+
+Understanding a topic involves being able to answer questions such as:
+
+- What is it?
+- Why is it required?
+- How does it work?
+- Where is it used?
+- What happens if it is removed?
+- What are its limitations?
+
+I want to use these questions as a personal learning approach whenever I study a new technical concept.
+
+## Structuring a Technical Answer
+
+Based on my understanding of the feedback, I have decided to follow a simple approach while answering technical questions.
+
+### Step 1 – Read the Question Carefully
+
+Identify the important keywords and understand what information is being requested.
+
+### Step 2 – Identify the Core Concept
+
+Recall the fundamental concept associated with the question.
+
+### Step 3 – Give a Direct Answer
+
+Start with the information that directly answers the question.
+
+### Step 4 – Use Appropriate Technical Terms
+
+Use standard engineering terminology wherever required.
+
+### Step 5 – Explain the Working Principle
+
+Include the reasoning or mechanism when the question requires it.
+
+### Step 6 – Provide an Example
+
+Use a simple practical example if it helps communicate the concept clearly.
+
+### Step 7 – Review the Answer
+
+Check whether the answer is technically correct, relevant and easy to understand.
+
+## Individual Feedback and Self-Improvement
+
+The individual feedback helped me reflect on my approach towards assessments.
+
+I understood that even a small difference in terminology can change the meaning of a technical statement.
+
+Some of the areas I want to focus on are:
+
+- Improving my technical vocabulary
+- Understanding questions before answering
+- Avoiding unnecessary explanations
+- Presenting information in a logical order
+- Developing clarity in written communication
+- Verifying the accuracy of my answers
+- Explaining concepts independently
+- Avoiding assumptions when I am uncertain
+
+## Importance of Feedback in Personal Growth
+
+Receiving feedback gives us an opportunity to understand our performance from another person's perspective.
+
+Sometimes, we may not recognise our own mistakes until someone points them out.
+
+I understood that feedback becomes valuable when we make an effort to apply it in our future work.
+
+For every mistake I identify, I want to understand:
+
+- What did I write?
+- What was expected?
+- Why was my answer incomplete or incorrect?
+- Which concept needs improvement?
+- How can I avoid repeating the same mistake?
+
+## My Action Plan
+
+| Area | Action I Want to Take |
+|------|------------------------|
+| Technical knowledge | Understand concepts from their fundamentals |
+| Terminology | Maintain a list of important technical terms |
+| Communication | Practise explaining concepts in my own words |
+| Assessment | Read each question carefully before answering |
+| Revision | Recall concepts without referring to notes |
+| Feedback | Review mistakes and apply corrections |
+| Confidence | Participate more actively in discussions |
+
+## Relevance to Design Verification
+
+As someone aspiring to become a Design Verification Engineer, I understood how important technical communication is in a professional environment.
+
+A verification engineer may need to:
+
+- Understand design specifications
+- Identify unexpected behaviour
+- Describe a functional failure
+- Document test scenarios
+- Communicate observations to designers
+- Explain the conditions under which a failure occurs
+
+An unclear explanation can make it difficult for another engineer to understand and reproduce an issue.
+
+This session helped me realise why accuracy and clarity are important from the beginning of my learning journey.
+
+## My Learning Experience
+
+I found this session particularly useful because the feedback was given individually.
+
+It helped me understand where I need to improve and encouraged me to take greater responsibility for my own learning.
+
+One important lesson I took away from this session is that having knowledge and expressing it clearly are two skills that I need to develop together.
+
+## Key Takeaways
+
+- Understand the question before attempting an answer.
+- Use appropriate technical terminology.
+- Give direct and relevant explanations.
+- Identify the gaps in my understanding.
+- Accept feedback and apply it in future assessments.
+- Develop both technical knowledge and communication skills.
